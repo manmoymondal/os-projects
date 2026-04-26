@@ -17,14 +17,14 @@ int main() {
 
     struct Process p[n];
 
-    // Input
+   
     for(int i = 0; i < n; i++) {
         p[i].pid = i + 1;
         printf("Enter AT and BT for P%d: ", p[i].pid);
         scanf("%d %d", &p[i].at, &p[i].bt);
     }
 
-    // Sort by Arrival Time
+    
     for(int i = 0; i < n - 1; i++) {
         for(int j = i + 1; j < n; j++) {
             if(p[i].at > p[j].at) {
@@ -35,15 +35,15 @@ int main() {
         }
     }
 
-    struct Gantt g[2*n]; // worst case includes idle slots
+    struct Gantt g[2*n]; 
     int g_index = 0;
 
     int current_time = 0;
 
-    // FCFS Scheduling
+   
     for(int i = 0; i < n; i++) {
 
-        // Handle CPU Idle Time
+       
         if(current_time < p[i].at) {
             g[g_index].pid = -1; // idle
             g[g_index].start = current_time;
@@ -53,7 +53,7 @@ int main() {
             current_time = p[i].at;
         }
 
-        // Execute process
+       
         g[g_index].pid = p[i].pid;
         g[g_index].start = current_time;
 
@@ -68,7 +68,6 @@ int main() {
         current_time = p[i].ct;
     }
 
-    // Print Table
     printf("\nPID\tAT\tBT\tCT\tTAT\tWT\n");
 
     float total_tat = 0, total_wt = 0;
@@ -85,16 +84,15 @@ int main() {
     printf("\nAverage TAT = %.2f", total_tat / n);
     printf("\nAverage WT = %.2f\n", total_wt / n);
 
-    // 🔥 Gantt Chart Printing
+    
     printf("\nGantt Chart:\n\n");
 
-    // Top bar
+   
     for(int i = 0; i < g_index; i++) {
         printf("-------");
     }
     printf("\n|");
 
-    // Process labels
     for(int i = 0; i < g_index; i++) {
         if(g[i].pid == -1)
             printf(" Idle |");
@@ -104,13 +102,13 @@ int main() {
 
     printf("\n");
 
-    // Bottom bar
+  
     for(int i = 0; i < g_index; i++) {
         printf("-------");
     }
     printf("\n");
 
-    // Time stamps
+    
     printf("%d", g[0].start);
     for(int i = 0; i < g_index; i++) {
         printf("      %d", g[i].end);
